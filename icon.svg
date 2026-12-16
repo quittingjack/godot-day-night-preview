@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <clipPath id="rounded">
+      <rect x="6" y="6" width="116" height="116" rx="22" ry="22"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <rect x="6" y="6" width="58" height="116" fill="url(#daySky)"/>
+    <rect x="64" y="6" width="58" height="116" fill="url(#nightSky)"/>
+    <circle cx="38" cy="48" r="16" fill="#fef08a"/>
+    <g stroke="#fde047" stroke-width="3.5" stroke-linecap="round">
+      <line x1="38" y1="22" x2="38" y2="27"/>
+      <line x1="38" y1="69" x2="38" y2="74"/>
+      <line x1="12" y1="48" x2="17" y2="48"/>
+      <line x1="20" y1="30" x2="24" y2="34"/>
+      <line x1="20" y1="66" x2="24" y2="62"/>
+    </g>
+    <path d="M98 34 A17 17 0 1 0 98 64 A13 13 0 1 1 98 34 Z" fill="#e0e7ff"/>
+    <circle cx="82" cy="28" r="2.2" fill="#e0e7ff"/>
+    <circle cx="106" cy="24" r="1.8" fill="#c7d2fe"/>
+    <circle cx="109" cy="68" r="2.0" fill="#e0e7ff"/>
+    <path d="M6 94 Q34 78 64 90 Q94 102 122 86 L122 122 L6 122 Z" fill="#1e293b" opacity="0.82"/>
+    <line x1="64" y1="6" x2="64" y2="122" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="116" height="116" rx="22" ry="22" fill="none" stroke="#cbd5e1" stroke-width="3" opacity="0.5"/>
+</svg>

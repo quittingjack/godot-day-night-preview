@@ -1,0 +1,662 @@
+[gd_scene load_steps=42 format=3]
+
+[ext_resource type="Script" path="res://addons/day_night_preview/day_night_rig.gd" id="1_rig"]
+[ext_resource type="Resource" path="res://demo/default_day_night_profile.tres" id="2_profile"]
+[ext_resource type="Script" path="res://demo/demo_camera_orbit.gd" id="3_orbit"]
+[ext_resource type="Script" path="res://demo/night_lantern_controller.gd" id="4_lanterns"]
+[ext_resource type="Script" path="res://demo/demo_hud.gd" id="5_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_demo"]
+sky_top_color = Color(0.14, 0.4, 0.84, 1)
+sky_horizon_color = Color(0.64, 0.8, 0.96, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.18, 0.22, 0.2, 1)
+ground_horizon_color = Color(0.64, 0.8, 0.96, 1)
+sun_angle_max = 22.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_demo"]
+sky_material = SubResource("SkyMat_demo")
+
+[sub_resource type="Environment" id="Env_demo"]
+background_mode = 2
+sky = SubResource("Sky_demo")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.78, 0.98, 1)
+ambient_light_energy = 0.4
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.025
+glow_hdr_threshold = 1.08
+fog_enabled = true
+fog_light_color = Color(0.68, 0.82, 0.95, 1)
+fog_density = 0.0014
+fog_sky_affect = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_color = Color(0.28, 0.45, 0.23, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_hill"]
+albedo_color = Color(0.22, 0.36, 0.21, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.67, 0.64, 0.58, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone_dark"]
+albedo_color = Color(0.45, 0.44, 0.41, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_plaster"]
+albedo_color = Color(0.86, 0.81, 0.72, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.74, 0.34, 0.23, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.42, 0.27, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_foliage_dark"]
+albedo_color = Color(0.18, 0.36, 0.19, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_foliage_light"]
+albedo_color = Color(0.28, 0.48, 0.22, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_water"]
+albedo_color = Color(0.18, 0.44, 0.56, 1)
+metallic = 0.25
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_window_glow"]
+albedo_color = Color(0.98, 0.82, 0.5, 1)
+roughness = 0.2
+emission = Color(1, 0.74, 0.32, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(0.88, 0.72, 0.32, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Mat_grass")
+size = Vector3(140, 1, 140)
+
+[sub_resource type="SphereMesh" id="Mesh_hill"]
+material = SubResource("Mat_hill")
+radius = 18.0
+height = 14.0
+
+[sub_resource type="CylinderMesh" id="Mesh_plaza"]
+material = SubResource("Mat_stone")
+top_radius = 7.6
+bottom_radius = 7.9
+height = 0.22
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_plaza_center"]
+material = SubResource("Mat_stone_dark")
+top_radius = 2.6
+bottom_radius = 2.7
+height = 0.26
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Mesh_path"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(2.4, 0.14, 7.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_pond_rim"]
+material = SubResource("Mat_stone_dark")
+top_radius = 3.05
+bottom_radius = 3.25
+height = 0.34
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_pond_water"]
+material = SubResource("Mat_water")
+top_radius = 2.72
+bottom_radius = 2.72
+height = 0.24
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Mesh_tower_base"]
+material = SubResource("Mat_stone")
+size = Vector3(3.2, 5.4, 3.2)
+
+[sub_resource type="BoxMesh" id="Mesh_tower_top"]
+material = SubResource("Mat_plaster")
+size = Vector3(2.7, 2.8, 2.7)
+
+[sub_resource type="CylinderMesh" id="Mesh_tower_spire"]
+material = SubResource("Mat_roof")
+top_radius = 0.06
+bottom_radius = 2.35
+height = 3.2
+radial_segments = 4
+
+[sub_resource type="SphereMesh" id="Mesh_finial"]
+material = SubResource("Mat_gold")
+radius = 0.26
+height = 0.52
+
+[sub_resource type="BoxMesh" id="Mesh_window_pane"]
+material = SubResource("Mat_window_glow")
+size = Vector3(0.7, 1.05, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_cottage_body"]
+material = SubResource("Mat_plaster")
+size = Vector3(4.2, 2.6, 3.2)
+
+[sub_resource type="PrismMesh" id="Mesh_cottage_roof"]
+material = SubResource("Mat_roof")
+size = Vector3(4.7, 2.1, 3.6)
+
+[sub_resource type="BoxMesh" id="Mesh_chimney"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(0.65, 1.8, 0.65)
+
+[sub_resource type="BoxMesh" id="Mesh_door"]
+material = SubResource("Mat_wood")
+size = Vector3(0.85, 1.55, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_pavilion_deck"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(4.6, 0.3, 3.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_column"]
+material = SubResource("Mat_wood")
+top_radius = 0.15
+bottom_radius = 0.17
+height = 2.7
+
+[sub_resource type="BoxMesh" id="Mesh_pavilion_roof"]
+material = SubResource("Mat_roof")
+size = Vector3(5.0, 0.38, 4.0)
+
+[sub_resource type="BoxMesh" id="Mesh_arch_pillar"]
+material = SubResource("Mat_stone")
+size = Vector3(0.85, 3.6, 0.85)
+
+[sub_resource type="BoxMesh" id="Mesh_arch_lintel"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(4.4, 0.65, 1.05)
+
+[sub_resource type="CylinderMesh" id="Mesh_trunk"]
+material = SubResource("Mat_wood")
+top_radius = 0.18
+bottom_radius = 0.28
+height = 2.2
+
+[sub_resource type="CylinderMesh" id="Mesh_pine_lower"]
+material = SubResource("Mat_foliage_dark")
+top_radius = 0.12
+bottom_radius = 1.65
+height = 2.7
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_pine_upper"]
+material = SubResource("Mat_foliage_light")
+top_radius = 0.05
+bottom_radius = 1.18
+height = 2.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_lantern_post"]
+material = SubResource("Mat_iron")
+top_radius = 0.07
+bottom_radius = 0.11
+height = 2.6
+
+[sub_resource type="SphereMesh" id="Mesh_lantern_orb"]
+material = SubResource("Mat_window_glow")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="StyleBoxFlat" id="Style_hud_panel"]
+bg_color = Color(0.08, 0.1, 0.15, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="DemoScene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_demo")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, -0.515038, 0.251504, 0, 0.438371, 0.898794, -0.573576, 0.736249, -0.359092, 0, 12, 0)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.02
+shadow_enabled = true
+shadow_opacity = 0.86
+directional_shadow_max_distance = 85.0
+directional_shadow_blend_splits = true
+
+[node name="DayNightRig" type="Node" parent="." node_paths=PackedStringArray("sun_light", "world_environment")]
+script = ExtResource("1_rig")
+profile = ExtResource("2_profile")
+sun_light = NodePath("../SunLight")
+world_environment = NodePath("../WorldEnvironment")
+initial_time_of_day = 0.5
+auto_advance = false
+day_length_seconds = 30.0
+
+[node name="NightLanternController" type="Node" parent="." node_paths=PackedStringArray("rig", "lantern_lights", "emissive_meshes")]
+script = ExtResource("4_lanterns")
+rig = NodePath("../DayNightRig")
+lantern_lights = [NodePath("../World/Lanterns/LanternWest/Light"), NodePath("../World/Lanterns/LanternEast/Light"), NodePath("../World/Lanterns/LanternNorth/Light")]
+emissive_meshes = [NodePath("../World/Lanterns/LanternWest/Orb"), NodePath("../World/Lanterns/LanternEast/Orb"), NodePath("../World/Lanterns/LanternNorth/Orb"), NodePath("../World/ClockTower/WindowFront"), NodePath("../World/ClockTower/WindowSide"), NodePath("../World/CottageWest/WindowLeft"), NodePath("../World/CottageWest/WindowRight")]
+max_light_energy = 1.35
+max_emission_energy = 2.1
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, -0.5, 2.5, -1.6)
+script = ExtResource("3_orbit")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 4.4, 20.8)
+current = true
+fov = 48.0
+far = 350.0
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("Mesh_ground")
+
+[node name="DistantHillLeft" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1.8, 0, 0, 0, 0.72, 0, 0, 0, 1.1, -28, -1.2, -38)
+mesh = SubResource("Mesh_hill")
+
+[node name="DistantHillCenter" type="MeshInstance3D" parent="World"]
+transform = Transform3D(2.2, 0, 0, 0, 0.9, 0, 0, 0, 1.2, 4, -1.5, -48)
+mesh = SubResource("Mesh_hill")
+
+[node name="DistantHillRight" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1.7, 0, 0, 0, 0.68, 0, 0, 0, 1.1, 34, -1.0, -34)
+mesh = SubResource("Mesh_hill")
+
+[node name="Plaza" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.5)
+mesh = SubResource("Mesh_plaza")
+
+[node name="PlazaCenter" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.5)
+mesh = SubResource("Mesh_plaza_center")
+
+[node name="PlazaPath" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 8.6)
+mesh = SubResource("Mesh_path")
+
+[node name="Pond" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 3.8)
+
+[node name="Rim" type="MeshInstance3D" parent="World/Pond"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("Mesh_pond_rim")
+
+[node name="Water" type="MeshInstance3D" parent="World/Pond"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("Mesh_pond_water")
+
+[node name="ClockTower" type="Node3D" parent="World"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -3.6, 0, -5.0)
+
+[node name="Base" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_tower_base")
+
+[node name="Belfry" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0)
+mesh = SubResource("Mesh_tower_top")
+
+[node name="Spire" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 9.8, 0)
+mesh = SubResource("Mesh_tower_spire")
+
+[node name="Finial" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.55, 0)
+mesh = SubResource("Mesh_finial")
+
+[node name="WindowFront" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.85, 1.38)
+mesh = SubResource("Mesh_window_pane")
+
+[node name="WindowSide" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.38, 6.85, 0)
+mesh = SubResource("Mesh_window_pane")
+
+[node name="Door" type="MeshInstance3D" parent="World/ClockTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 1.62)
+mesh = SubResource("Mesh_door")
+
+[node name="CottageWest" type="Node3D" parent="World"]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -7.8, 0, 1.2)
+
+[node name="Body" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_cottage_body")
+
+[node name="Roof" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0)
+mesh = SubResource("Mesh_cottage_roof")
+
+[node name="Chimney" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 4.1, -0.6)
+mesh = SubResource("Mesh_chimney")
+
+[node name="Door" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.62)
+mesh = SubResource("Mesh_door")
+
+[node name="WindowLeft" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.45, 1.62)
+mesh = SubResource("Mesh_window_pane")
+
+[node name="WindowRight" type="MeshInstance3D" parent="World/CottageWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.45, 1.62)
+mesh = SubResource("Mesh_window_pane")
+
+[node name="MarketPavilion" type="Node3D" parent="World"]
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 5.4, 0, -3.6)
+
+[node name="Deck" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Mesh_pavilion_deck")
+
+[node name="ColumnNW" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.65, -1.4)
+mesh = SubResource("Mesh_column")
+
+[node name="ColumnNE" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.65, -1.4)
+mesh = SubResource("Mesh_column")
+
+[node name="ColumnSW" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.65, 1.4)
+mesh = SubResource("Mesh_column")
+
+[node name="ColumnSE" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.65, 1.4)
+mesh = SubResource("Mesh_column")
+
+[node name="Canopy" type="MeshInstance3D" parent="World/MarketPavilion"]
+transform = Transform3D(1, 0, 0, 0, 0.992546, 0.121869, 0, -0.121869, 0.992546, 0, 3.15, 0)
+mesh = SubResource("Mesh_pavilion_roof")
+
+[node name="StoneArchway" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -7.8)
+
+[node name="LeftPillar" type="MeshInstance3D" parent="World/StoneArchway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.8, 0)
+mesh = SubResource("Mesh_arch_pillar")
+
+[node name="RightPillar" type="MeshInstance3D" parent="World/StoneArchway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.8, 0)
+mesh = SubResource("Mesh_arch_pillar")
+
+[node name="Lintel" type="MeshInstance3D" parent="World/StoneArchway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+mesh = SubResource("Mesh_arch_lintel")
+
+[node name="Trees" type="Node3D" parent="World"]
+
+[node name="Pine1" type="Node3D" parent="World/Trees"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -9.8, 0, -6.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Pine2" type="Node3D" parent="World/Trees"]
+transform = Transform3D(0.95, 0, 0, 0, 1.05, 0, 0, 0, 0.95, -6.8, 0, -9.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Pine3" type="Node3D" parent="World/Trees"]
+transform = Transform3D(1.1, 0, 0, 0, 1.2, 0, 0, 0, 1.1, 8.6, 0, -7.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Pine4" type="Node3D" parent="World/Trees"]
+transform = Transform3D(0.88, 0, 0, 0, 0.92, 0, 0, 0, 0.88, 10.6, 0, -1.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Pine5" type="Node3D" parent="World/Trees"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -11.0, 0, 5.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Pine6" type="Node3D" parent="World/Trees"]
+transform = Transform3D(0.92, 0, 0, 0, 0.96, 0, 0, 0, 0.92, 9.8, 0, 6.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="World/Trees/Pine6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Lower" type="MeshInstance3D" parent="World/Trees/Pine6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("Mesh_pine_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="World/Trees/Pine6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("Mesh_pine_upper")
+
+[node name="Lanterns" type="Node3D" parent="World"]
+
+[node name="LanternWest" type="Node3D" parent="World/Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.16, 2.4)
+
+[node name="Post" type="MeshInstance3D" parent="World/Lanterns/LanternWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_lantern_post")
+
+[node name="Orb" type="MeshInstance3D" parent="World/Lanterns/LanternWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+mesh = SubResource("Mesh_lantern_orb")
+
+[node name="Light" type="OmniLight3D" parent="World/Lanterns/LanternWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+visible = false
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 0.0
+omni_range = 8.5
+
+[node name="LanternEast" type="Node3D" parent="World/Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.16, 0.6)
+
+[node name="Post" type="MeshInstance3D" parent="World/Lanterns/LanternEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_lantern_post")
+
+[node name="Orb" type="MeshInstance3D" parent="World/Lanterns/LanternEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+mesh = SubResource("Mesh_lantern_orb")
+
+[node name="Light" type="OmniLight3D" parent="World/Lanterns/LanternEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+visible = false
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 0.0
+omni_range = 8.5
+
+[node name="LanternNorth" type="Node3D" parent="World/Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.16, -4.6)
+
+[node name="Post" type="MeshInstance3D" parent="World/Lanterns/LanternNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_lantern_post")
+
+[node name="Orb" type="MeshInstance3D" parent="World/Lanterns/LanternNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+mesh = SubResource("Mesh_lantern_orb")
+
+[node name="Light" type="OmniLight3D" parent="World/Lanterns/LanternNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+visible = false
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 0.0
+omni_range = 8.5
+
+[node name="DemoHUD" type="CanvasLayer" parent="." node_paths=PackedStringArray("rig", "camera_pivot")]
+script = ExtResource("5_hud")
+rig = NodePath("../DayNightRig")
+camera_pivot = NodePath("../CameraPivot")
+
+[node name="Margin" type="MarginContainer" parent="DemoHUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Card" type="PanelContainer" parent="DemoHUD/Margin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_hud_panel")
+
+[node name="VBox" type="VBoxContainer" parent="DemoHUD/Margin/Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="DemoHUD/Margin/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="DemoHUD/Margin/Card/VBox/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Day Night Editor Preview — Live Demo"
+
+[node name="Spacer" type="Control" parent="DemoHUD/Margin/Card/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClockLabel" type="Label" parent="DemoHUD/Margin/Card/VBox/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "12:00  (0.500)"
+
+[node name="PeriodLabel" type="Label" parent="DemoHUD/Margin/Card/VBox/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 1, 1)
+text = "Noon  |  Day Arc"
+
+[node name="PresetsRow" type="HBoxContainer" parent="DemoHUD/Margin/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SliderRow" type="HBoxContainer" parent="DemoHUD/Margin/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimelineSlider" type="HSlider" parent="DemoHUD/Margin/Card/VBox/SliderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 0.999
+step = 0.001
+value = 0.5
+
+[node name="AutoCycleButton" type="CheckButton" parent="DemoHUD/Margin/Card/VBox/SliderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Auto-Cycle"
+
+[node name="SpeedOption" type="OptionButton" parent="DemoHUD/Margin/Card/VBox/SliderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OrbitButton" type="CheckButton" parent="DemoHUD/Margin/Card/VBox/SliderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orbit Camera"
+
+[node name="TelemetryLabel" type="Label" parent="DemoHUD/Margin/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.9, 0.92)
+theme_override_font_sizes/font_size = 12
+text = "Elevation: 64.0 deg"

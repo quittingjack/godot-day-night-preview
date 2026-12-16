@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="DayNightProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/day_night_preview/day_night_profile.gd" id="1_profile"]
+[ext_resource type="Script" path="res://addons/day_night_preview/day_night_preset.gd" id="2_preset"]
+
+[sub_resource type="Resource" id="Preset_night"]
+script = ExtResource("2_preset")
+label = "Night"
+time_of_day = 0.0
+light_color = Color(0.24, 0.34, 0.64, 1)
+light_energy = 0.0
+shadow_opacity = 0.72
+moon_energy = 0.48
+ambient_color = Color(0.22, 0.32, 0.56, 1)
+ambient_energy = 0.26
+sky_top_color = Color(0.02, 0.04, 0.14, 1)
+sky_horizon_color = Color(0.09, 0.14, 0.28, 1)
+ground_bottom_color = Color(0.04, 0.06, 0.1, 1)
+fog_color = Color(0.08, 0.13, 0.24, 1)
+fog_density = 0.0038
+glow_bloom = 0.12
+night_factor = 1.0
+
+[sub_resource type="Resource" id="Preset_dawn"]
+script = ExtResource("2_preset")
+label = "Dawn"
+time_of_day = 0.24
+light_color = Color(1, 0.7, 0.46, 1)
+light_energy = 0.88
+shadow_opacity = 0.78
+moon_energy = 0.06
+ambient_color = Color(0.68, 0.62, 0.82, 1)
+ambient_energy = 0.36
+sky_top_color = Color(0.2, 0.34, 0.66, 1)
+sky_horizon_color = Color(0.98, 0.68, 0.5, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.19, 1)
+fog_color = Color(0.9, 0.72, 0.62, 1)
+fog_density = 0.0028
+glow_bloom = 0.06
+night_factor = 0.28
+
+[sub_resource type="Resource" id="Preset_morning"]
+script = ExtResource("2_preset")
+label = "Morning"
+time_of_day = 0.35
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 0.96
+shadow_opacity = 0.84
+moon_energy = 0.0
+ambient_color = Color(0.66, 0.78, 0.94, 1)
+ambient_energy = 0.38
+sky_top_color = Color(0.22, 0.48, 0.86, 1)
+sky_horizon_color = Color(0.8, 0.86, 0.9, 1)
+ground_bottom_color = Color(0.2, 0.24, 0.2, 1)
+fog_color = Color(0.8, 0.86, 0.92, 1)
+fog_density = 0.0018
+glow_bloom = 0.035
+night_factor = 0.05
+
+[sub_resource type="Resource" id="Preset_noon"]
+script = ExtResource("2_preset")
+label = "Noon"
+time_of_day = 0.5
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.02
+shadow_opacity = 0.86
+moon_energy = 0.0
+ambient_color = Color(0.62, 0.78, 0.98, 1)
+ambient_energy = 0.4
+sky_top_color = Color(0.14, 0.4, 0.84, 1)
+sky_horizon_color = Color(0.64, 0.8, 0.96, 1)
+ground_bottom_color = Color(0.18, 0.22, 0.2, 1)
+fog_color = Color(0.68, 0.82, 0.95, 1)
+fog_density = 0.0014
+glow_bloom = 0.025
+night_factor = 0.0
+
+[sub_resource type="Resource" id="Preset_afternoon"]
+script = ExtResource("2_preset")
+label = "Afternoon"
+time_of_day = 0.66
+light_color = Color(1, 0.86, 0.64, 1)
+light_energy = 0.98
+shadow_opacity = 0.85
+moon_energy = 0.0
+ambient_color = Color(0.72, 0.74, 0.88, 1)
+ambient_energy = 0.38
+sky_top_color = Color(0.2, 0.42, 0.8, 1)
+sky_horizon_color = Color(0.9, 0.78, 0.64, 1)
+ground_bottom_color = Color(0.22, 0.2, 0.18, 1)
+fog_color = Color(0.86, 0.78, 0.7, 1)
+fog_density = 0.002
+glow_bloom = 0.04
+night_factor = 0.12
+
+[sub_resource type="Resource" id="Preset_dusk"]
+script = ExtResource("2_preset")
+label = "Dusk"
+time_of_day = 0.77
+light_color = Color(1, 0.52, 0.24, 1)
+light_energy = 1.04
+shadow_opacity = 0.84
+moon_energy = 0.08
+ambient_color = Color(0.66, 0.5, 0.68, 1)
+ambient_energy = 0.36
+sky_top_color = Color(0.14, 0.18, 0.48, 1)
+sky_horizon_color = Color(0.98, 0.5, 0.28, 1)
+ground_bottom_color = Color(0.18, 0.12, 0.16, 1)
+fog_color = Color(0.92, 0.56, 0.38, 1)
+fog_density = 0.0028
+glow_bloom = 0.08
+night_factor = 0.52
+
+[resource]
+script = ExtResource("1_profile")
+enabled = true
+presets = Array[ExtResource("2_preset")]([SubResource("Preset_night"), SubResource("Preset_dawn"), SubResource("Preset_morning"), SubResource("Preset_noon"), SubResource("Preset_afternoon"), SubResource("Preset_dusk")])
+night_fraction = 0.38
+sun_azimuth_offset_degrees = -35.0
+arc_azimuth_span_degrees = 150.0
+arc_floor_elevation_degrees = 16.0
+day_peak_elevation_degrees = 64.0
+night_peak_elevation_degrees = 52.0
+arc_fade = 0.05
+moon_color = Color(0.56, 0.72, 1, 1)
+moon_shadow_opacity = 0.7

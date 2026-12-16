@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[node name="DayNightPreviewPanel" type="VBoxContainer"]
+custom_minimum_size = Vector2(560, 126)
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="HeaderRow"]
+layout_mode = 2
+text = "Presets:"
+
+[node name="Presets" type="HBoxContainer" parent="HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TimelineRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ClockLabel" type="Label" parent="TimelineRow"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "12:00"
+
+[node name="Timeline" type="HSlider" parent="TimelineRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Scrub normalized time of day (0.000 = 00:00 Midnight, 0.500 = 12:00 Noon)"
+max_value = 0.999
+step = 0.001
+value = 0.5
+
+[node name="PhaseLabel" type="Label" parent="TimelineRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+text = "0.500"
+horizontal_alignment = 2
+
+[node name="Details" type="Label" parent="."]
+layout_mode = 2
+text = "Period: --  |  Arc: --"
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LivePreview" type="CheckButton" parent="Actions"]
+layout_mode = 2
+tooltip_text = "Toggle non-destructive lighting preview in the 3D viewport"
+text = "Live Preview"
+
+[node name="ResetAuthored" type="Button" parent="Actions"]
+layout_mode = 2
+tooltip_text = "Disable preview and restore saved scene lighting values"
+text = "Reset Authored"
+
+[node name="InspectProfile" type="Button" parent="Actions"]
+layout_mode = 2
+tooltip_text = "Open the active DayNightProfile resource in the Inspector"
+text = "Inspect Profile"
+
+[node name="SelectRig" type="Button" parent="Actions"]
+layout_mode = 2
+tooltip_text = "Select the active DayNightRig node in the Scene tree"
+text = "Select Rig"
+
+[node name="Status" type="Label" parent="Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open a 3D scene with a DayNightRig to preview lighting."
+clip_text = true
